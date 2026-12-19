@@ -1,6 +1,5 @@
 import 'package:flutter_app/features/dialogue/dialogue_box.dart';
 import 'package:flutter_app/state/game_controller.dart';
-import 'package:flutter_app/widgets/dim_scrim.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DialogueOverlay extends StatelessWidget {
@@ -18,7 +17,6 @@ class DialogueOverlay extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const DimScrim(),
         Align(
           alignment: Alignment.bottomCenter,
           child: SafeArea(
@@ -29,6 +27,9 @@ class DialogueOverlay extends StatelessWidget {
                 node: node,
                 choices: game.visibleChoicesFor(node),
                 onChoose: game.choose,
+                lives: game.dialogueLives,
+                awaitingRetry: game.awaitingRetry,
+                onSubmitInput: game.submitDialogueInput,
               ),
             ),
           ),

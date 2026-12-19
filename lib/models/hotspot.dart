@@ -12,7 +12,9 @@ class Hotspot {
     this.targetLocationId,
     this.dialogueId,
     this.inspectText,
+    this.inspectImage,
     this.requiredFlag,
+    this.imageAsset,
   });
 
   final String id;
@@ -31,6 +33,12 @@ class Hotspot {
   /// Used when [action] is [HotspotAction.inspect].
   final String? inspectText;
 
+  /// Optional inspect art shown instead of, or above, [inspectText].
+  final String? inspectImage;
+
   /// If set, the hotspot is inactive until this flag is true.
   final String? requiredFlag;
+
+  /// Optional character/prop art shown instead of a plain text chip.
+  final String? imageAsset;
 }

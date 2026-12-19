@@ -1,80 +1,349 @@
 {
   "ui": {
     "appTitle": "Point and Click",
+    "homeTab": "Home",
+    "vocabularyTab": "Vocabulary",
+    "lessonsTab": "Lessons",
+    "profileTab": "Profile",
+    "courseLanguage": "Английский язык",
+    "beginner": "Начинающий",
+    "continueGame": "Продолжить игру",
+    "progressTitle": "Мой прогресс",
+    "interfaceSounds": "Звуки интерфейса",
+    "completedSteps": "Пройдено этапов",
+    "openLocations": "Открыто локаций",
+    "savedWords": "Слов в тетради",
     "mapTitle": "Map",
     "mapPrompt": "Куда отправиться?",
     "here": "здесь",
     "mapTooltip": "Карта",
     "retry": "Повторить",
-    "authError": "Не удалось прочитать локальный вход. Попробуйте ещё раз."
+    "authError": "Не удалось загрузить профиль. Попробуйте ещё раз.",
+    "dialogueSubmit": "Сказать",
+    "voiceStart": "Ответить голосом на русском",
+    "voiceStop": "Завершить запись и отправить ответ",
+    "voiceListening": "Слушаю…",
+    "voiceUnavailable": "Голосовой ввод недоступен. Проверьте разрешения или введите ответ вручную.",
+    "voiceNoSpeech": "Не удалось разобрать речь. Попробуйте ещё раз.",
+    "dialogueRetry": "I didn't get it.",
+    "mapAddressUnknown": "Не нашли это место. Проверьте название или введите адрес из объявления.",
+    "notebook": "Тетрадь слов",
+    "notebookEmpty": "Нажмите на английское слово в реплике персонажа, чтобы добавить его в тетрадь.",
+    "myMeaning": "Моё значение",
+    "myRating": "Моя отметка",
+    "wordRatings": {
+      "confident": "Уверен",
+      "unsure": "Не уверен",
+      "incorrect": "Неверно"
+    },
+    "saveEntry": "Сохранить",
+    "cancel": "Отмена",
+    "shiftReminder": "Вас взяли на работу! Первая смена в кафе начинается в 8:00.",
+    "journalTitle": "Журнал",
+    "journalTooltip": "Журнал заданий",
+    "chapterTitle": "Глава 1. Новая жизнь",
+    "missionActive": "Текущая миссия",
+    "missionCompleted": "Выполнено",
+    "missionsComplete": "Текущие задания выполнены.",
+    "missionCompletedNotice": "Миссия выполнена"
+  },
+  "missions": {
+    "settle": {
+      "title": "Освоиться в новом городе",
+      "description": "Вы только что приехали. Нужно понять, где вы оказались."
+    },
+    "direction": {
+      "title": "Понять, куда двигаться дальше",
+      "description": "Пора решить, в какую сторону двигаться дальше."
+    },
+    "workplace": {
+      "title": "Найти место, где можно устроиться",
+      "description": "В городе должно найтись место, где можно устроиться."
+    },
+    "job": {
+      "title": "Получить работу",
+      "description": "Нужен источник дохода."
+    },
+    "shift": {
+      "title": "Договориться о первой смене",
+      "description": "Работа почти ваша. Осталось договориться, когда выходить."
+    }
+  },
+  "vocabulary": {
+    "welcome": "добро пожаловать",
+    "inn": "небольшая гостиница",
+    "innkeeper": "хозяйка гостиницы",
+    "counter": "стойка",
+    "noticeboard": "доска объявлений",
+    "come on in": "заходите",
+    "room": "номер, комната",
+    "food": "еда",
+    "wait out": "переждать",
+    "rain": "дождь",
+    "square": "площадь",
+    "street": "улица",
+    "hotel": "отель",
+    "cafe": "кафе",
+    "need": "нуждаться в чём-то",
+    "looking for": "искать",
+    "waiter": "официант",
+    "job": "работа",
+    "great": "отлично",
+    "breakfast": "завтрак",
+    "start": "начинать",
+    "ready": "готов, готова",
+    "first": "первый",
+    "hired": "принят на работу",
+    "apron": "фартук",
+    "thanks": "спасибо",
+    "thank you": "спасибо",
+    "eight": "восемь",
+    "shift": "смена",
+    "team": "команда",
+    "starts": "начинается",
+    "tomorrow": "завтра",
+    "morning": "утро",
+    "russian": "русский язык"
   },
   "locations": {
     "inn": {
-      "name": "Таверна",
+      "name": "Отель",
       "hotspots": {
         "innkeeper": {
-          "label": "Хозяйка"
+          "label": " "
         },
         "notice": {
           "label": "Доска объявлений",
-          "inspect": "Потёртый листок: «Ищу спутников до площади»."
+          "inspect": "Heading to the square? Let's walk there together!"
         }
       }
     },
     "square": {
       "name": "Площадь",
+      "addresses": ["square", "market street"],
       "hotspots": {
-        "back_to_inn": {
-          "label": "К таверне"
+        "note": {
+          "label": " "
+        },
+        "to_cafe": {
+          "label": "To the cafe"
+        }
+      }
+    },
+    "cafe": {
+      "name": "Cafe",
+      "addresses": ["cafe", "кафе", "trivago cafe", "hotel trivago", "main street 24", "hotel trivago main street 24"],
+      "hotspots": {
+        "manager": {
+          "label": " "
         }
       }
     }
   },
   "dialogues": {
     "intro": {
-      "speaker": "Рассказчик",
+      "speaker": "Narrator",
       "nodes": {
         "arrive": {
-          "text": "Вы входите в тёплую таверну. За стойкой кто-то протирает кружки.",
+          "text": "You step into the hotel lobby. It's warm inside. The receptionist is at the front desk.",
           "choices": {
-            "look": "Оглядеться"
+            "look": {
+              "text": "Look around",
+              "ru": "Осмотреться"
+            }
           }
         },
         "look": {
-          "text": "У камина пустой стол. На стене — доска с объявлениями.",
+          "text": "There's a sofa by the window and a noticeboard next to the elevator.",
           "choices": {
-            "hint": "Подойти к стойке",
-            "explore": "Просто осмотреться"
+            "hint": {
+              "text": "Walk up to the front desk",
+              "ru": "Подойти к стойке регистрации"
+            },
+            "explore": {
+              "text": "Keep looking around",
+              "ru": "Продолжить осматриваться"
+            }
           }
         },
         "hint": {
-          "text": "Хозяйка кивает, не отрываясь от кружки. С ней можно поговорить.",
+          "text": "The receptionist looks up from her computer and smiles at you.",
           "choices": {
-            "ok": "Понятно"
+            "ok": {
+              "text": "Say hello",
+              "ru": "Поздороваться"
+            }
           }
         }
       }
     },
     "innkeeper": {
-      "speaker": "Хозяйка",
+      "speaker": "Администратор",
       "nodes": {
         "greeting": {
-          "text": "Добро пожаловать. Комната, еда — или просто переждать дождь?",
+          "text": "Hi! Come on in. Do you need a room, or are you just here to wait out the rain?",
           "choices": {
-            "about": "Что это за место?",
-            "none": "Пока ничего."
+            "about": {
+              "text": "Do you speak Russian? I'm a bit lost.",
+              "ru": "Вы говорите по-русски? Я немного потерялся.",
+              "words": ["russian"]
+            },
+            "none": {
+              "text": "Just trying to stay dry.",
+              "ru": "Просто хочу переждать дождь."
+            }
           }
         },
         "about": {
-          "text": "Придорожная таверна у южных ворот. Дальше — площадь, если знаете дорогу.",
+          "text": "Да, конечно! Вы в посёлке Смыка. А это наш отель «Триваго».",
           "choices": {
-            "farewell": "Понятно"
+            "farewell": {
+              "text": "Oh, I see.",
+              "ru": "Понятно."
+            },
+            "details": {
+              "text": "What's there to do here?",
+              "ru": "Чем здесь можно заняться?"
+            }
+          }
+        },
+        "details": {
+          "text": "На первом этаже у нас кафе и ресторан. А если любите плавать, загляните в спа. Там хороший бассейн.",
+          "choices": {
+            "farewell": {
+              "text": "That sounds nice!",
+              "ru": "Звучит здорово!"
+            }
+          }
+        },
+        "square": {
+          "text": "Идите прямо по Market Street и выйдете на площадь. На карте её можно найти по слову square. Кстати, я там у клумбы видела объявление о работе.",
+          "choices": {
+            "farewell": {
+              "text": "Straight down Market Street. Got it!",
+              "ru": "Прямо по Маркет-стрит. Понял!",
+              "words": ["street"]
+            }
           }
         },
         "farewell": {
-          "text": "Если понадоблюсь — я за стойкой.",
+          "text": "Если что, заходите. Я обычно здесь, за стойкой.",
           "choices": {
-            "thanks": "Спасибо"
+            "thanks": {
+              "text": "Thanks!",
+              "ru": "Спасибо!",
+              "words": ["thanks"]
+            }
+          }
+        },
+        "greeting_again": {
+          "text": "О, здравствуйте! Рада вас видеть. Чем помочь?",
+          "choices": {
+            "square": {
+              "text": "How do I get to the square?",
+              "ru": "Как пройти к площади?",
+              "words": ["square"]
+            },
+            "details": {
+              "text": "What's there to do here?",
+              "ru": "Чем здесь можно заняться?"
+            },
+            "room": {
+              "text": "Do you have a room for tonight?",
+              "ru": "У вас есть номер на сегодня?",
+              "words": ["room"]
+            },
+            "bye": {
+              "text": "I just stopped by to say hi.",
+              "ru": "Я просто зашёл поздороваться."
+            }
+          }
+        },
+        "room": {
+          "text": "Да, на втором этаже как раз освободился номер. Окна во двор, так что там тихо.",
+          "choices": {
+            "farewell": {
+              "text": "I'll think about it.",
+              "ru": "Я подумаю."
+            }
+          }
+        }
+      }
+    },
+    "manager": {
+      "speaker": "Manager",
+      "nodes": {
+        "greeting": {
+          "text": "Hi! Are you here about the job? We're still looking for a waiter.",
+          "choices": {
+            "job": {
+              "text": "Yes, I'm looking for a job.",
+              "ru": "Да, я ищу работу.",
+              "words": ["looking for", "job"]
+            },
+            "bye": {
+              "text": "Sorry, wrong place. Bye!",
+              "ru": "Извините, я ошибся. До свидания!"
+            }
+          }
+        },
+        "interview": {
+          "text": "Great! How about the breakfast shift? Are you ready to start tomorrow?",
+          "retry": "Sorry, I didn't catch that.",
+          "choices": {
+            "hire": {
+              "text": "I'm ready!",
+              "ru": "Я готов!",
+              "words": ["ready"]
+            }
+          }
+        },
+        "hired": {
+          "text": "You're hired! Here, this apron is yours.",
+          "retry": "Could you say that again?",
+          "choices": {
+            "thanks": {
+              "text": "Thanks!",
+              "ru": "Спасибо!",
+              "words": ["thanks"]
+            }
+          }
+        },
+        "customers": {
+          "text": "Oh, sorry! I've got a line of customers at the counter. Can you come back in a bit?",
+          "choices": {
+            "bye": {
+              "text": "Sure, I'll come back later.",
+              "ru": "Конечно, я зайду позже."
+            }
+          }
+        },
+        "delivery": {
+          "text": "Sorry, our bread delivery just arrived. I need to sign for it. Let's finish this later.",
+          "choices": {
+            "bye": {
+              "text": "No problem. See you later!",
+              "ru": "Без проблем. До встречи!"
+            }
+          }
+        },
+        "kitchen": {
+          "text": "Oh, the chef needs me in the kitchen! Keep the apron. We'll talk about your first shift in a bit.",
+          "choices": {
+            "bye": {
+              "text": "Okay, see you in a bit!",
+              "ru": "Хорошо, скоро увидимся!"
+            }
+          }
+        },
+        "shift": {
+          "text": "Welcome to the team! Your first shift starts at eight tomorrow morning.",
+          "choices": {
+            "confirm": {
+              "text": "See you at the cafe at eight!",
+              "ru": "Увидимся в кафе в восемь!",
+              "words": ["cafe", "eight"]
+            }
           }
         }
       }

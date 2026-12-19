@@ -1,4 +1,5 @@
 import 'package:flutter_app/models/dialogue.dart';
+import 'package:flutter_app/state/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ChoiceList extends StatelessWidget {
@@ -20,8 +21,12 @@ class ChoiceList extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: OutlinedButton(
-              onPressed: () => onChoose(choice),
-              child: Text(choice.text),
+              style: OutlinedButton.styleFrom(enableFeedback: false),
+              onPressed: context.withTapSound(() => onChoose(choice)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text(choice.text, textAlign: TextAlign.center),
+              ),
             ),
           ),
       ],

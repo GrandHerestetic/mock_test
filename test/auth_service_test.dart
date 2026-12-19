@@ -55,15 +55,13 @@ void main() {
     expect(session.uid, 'already-here');
   });
 
-  test('first auth plays inn entry dialogue', () {
-    final game = GameController(isFirstAuth: true);
-    game.goToLocation(LocationIds.inn);
-    expect(game.activeDialogue?.id, DialogueIds.intro);
-  });
+  test('entering the inn does not start the innkeeper dialogue', () {
+    final first = GameController(isFirstAuth: true);
+    first.goToLocation(LocationIds.inn);
+    expect(first.activeDialogue, isNull);
 
-  test('returning player skips inn entry dialogue', () {
-    final game = GameController(isFirstAuth: false);
-    game.goToLocation(LocationIds.inn);
-    expect(game.activeDialogue, isNull);
+    final returning = GameController(isFirstAuth: false);
+    returning.goToLocation(LocationIds.inn);
+    expect(returning.activeDialogue, isNull);
   });
 }

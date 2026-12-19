@@ -1,18 +1,22 @@
 import 'package:flutter_app/core/app_strings.dart';
 import 'package:flutter_app/core/theme.dart';
 import 'package:flutter_app/features/map/location_select.dart';
+import 'package:flutter_app/features/missions/mission_notice.dart';
+import 'package:flutter_app/state/audio_service.dart';
 import 'package:flutter_app/state/auth_service.dart';
 import 'package:flutter_app/state/game_controller.dart';
+import 'package:flutter_app/state/progress_store.dart';
+import 'package:flutter_app/widgets/game_button.dart';
+import 'package:flutter_app/widgets/paw_loader.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PointAndClickApp extends StatefulWidget {
-  const PointAndClickApp({
-    super.key,
-    this.authService,
-  });
+  const PointAndClickApp({super.key, this.authService, this.soundOutput});
 
   /// Tests inject a fake; the real app uses [LocalAuthService].
   final AuthService? authService;
+  final SoundOutput? soundOutput;
 
   @override
   State<PointAndClickApp> createState() => _PointAndClickAppState();
@@ -20,6 +24,7 @@ class PointAndClickApp extends StatefulWidget {
 
 class _PointAndClickAppState extends State<PointAndClickApp> {
   GameController? _controller;
+  AudioService? _audio;
   Object? _error;
   bool _loading = true;
   Map<String, dynamic>? _stringsJson;
@@ -33,6 +38,7 @@ class _PointAndClickAppState extends State<PointAndClickApp> {
   @override
   void dispose() {
     _controller?.dispose();
+    _audio?.dispose();
     super.dispose();
   }
 
@@ -45,18 +51,26 @@ class _PointAndClickAppState extends State<PointAndClickApp> {
     }
 
     try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      _audio ??= AudioService(prefs, output: widget.soundOutput);
       final strings = await AppStrings.ensureLoaded();
       final auth = widget.authService ?? LocalAuthService();
       final session = await auth.ensureSignedIn();
       if (!mounted) {
         return;
       }
+      final controller = GameController(
+        isFirstAuth: session.isFirstAuth,
+        progressStore: ProgressStore(prefs, session.uid),
+      );
       _controller?.dispose();
       setState(() {
         _stringsJson = strings.raw;
-        _controller = GameController(isFirstAuth: session.isFirstAuth);
+        _controller = controller;
         _loading = false;
       });
+      _audio?.loaded();
     } catch (error) {
       if (!mounted) {
         return;
@@ -109,23 +123,27 @@ class _PointAndClickAppState extends State<PointAndClickApp> {
       });
     }
     final app = MaterialApp(
-      title: AppStrings.isLoaded ? AppStrings.instance.appTitle : 'Point and Click',
+      title: AppStrings.isLoaded
+          ? AppStrings.instance.appTitle
+          : 'Point and Click',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
+      builder: (context, child) =>
+          MissionNoticeHost(child: child ?? const SizedBox.shrink()),
       home: _home,
     );
     final controller = _controller;
-    if (controller == null) {
-      return app;
-    }
-    return GameScope(controller: controller, child: app);
+    return AudioScope(
+      audio: _audio,
+      child: controller == null
+          ? app
+          : GameScope(controller: controller, child: app),
+    );
   }
 
   Widget get _home {
-    if (_loading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+    if (_loading || (_error == null && !AppStrings.isLoaded)) {
+      return const PawLoader();
     }
     if (_error != null) {
       return Scaffold(
@@ -142,21 +160,16 @@ class _PointAndClickAppState extends State<PointAndClickApp> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                FilledButton(
+                GameButton(
                   onPressed: () => _bootstrap(fromRetry: true),
-                  child: Text(
-                    AppStrings.isLoaded ? AppStrings.instance.retry : 'Повторить',
-                  ),
+                  label: AppStrings.isLoaded
+                      ? AppStrings.instance.retry
+                      : 'Повторить',
                 ),
               ],
             ),
           ),
         ),
-      );
-    }
-    if (!AppStrings.isLoaded) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
       );
     }
     return const LocationSelectScreen();

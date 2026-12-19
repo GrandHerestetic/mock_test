@@ -1,4 +1,5 @@
 import 'package:flutter_app/models/hotspot.dart';
+import 'package:flutter_app/state/audio_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HotspotLayer extends StatelessWidget {
@@ -28,24 +29,60 @@ class HotspotLayer extends StatelessWidget {
                 width: hotspot.rect.width * width,
                 height: hotspot.rect.height * height,
                 child: Material(
-                  color: Colors.white.withValues(alpha: 0.12),
+                  color: Colors.transparent,
                   borderRadius: BorderRadius.circular(8),
                   child: InkWell(
-                    onTap: enabled ? () => onActivate(hotspot) : null,
+                    enableFeedback: false,
+                    onTap: enabled
+                        ? context.withTapSound(() => onActivate(hotspot))
+                        : null,
                     borderRadius: BorderRadius.circular(8),
-                    child: Center(
-                      child: Text(
-                        hotspot.label,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                    ),
+                    child: hotspot.imageAsset != null
+                        ? _ImageHotspot(hotspot: hotspot)
+                        : Center(
+                            child: Text(
+                              hotspot.label,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                          ),
                   ),
                 ),
               ),
           ],
         );
       },
+    );
+  }
+}
+
+class _ImageHotspot extends StatelessWidget {
+  const _ImageHotspot({required this.hotspot});
+
+  final Hotspot hotspot;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: Image.asset(
+            hotspot.imageAsset!,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+          ),
+        ),
+        Text(
+          hotspot.label,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Colors.white,
+                shadows: const [
+                  Shadow(blurRadius: 4, color: Colors.black87),
+                ],
+              ),
+        ),
+      ],
     );
   }
 }

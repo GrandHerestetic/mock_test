@@ -1,3 +1,4 @@
+import 'package:flutter_app/content/dialogues/spoken_choice.dart';
 import 'package:flutter_app/core/app_strings.dart';
 import 'package:flutter_app/core/constants.dart';
 import 'package:flutter_app/models/dialogue.dart';
@@ -15,8 +16,11 @@ Dialogue get introDialogue {
         text: strings.nodeText(id, 'arrive'),
         speaker: strings.nodeSpeaker(id, 'arrive'),
         choices: [
-          DialogueChoice(
-            text: strings.choice(id, 'arrive', 'look'),
+          spokenChoice(
+            strings,
+            dialogueId: id,
+            nodeId: 'arrive',
+            choiceId: 'look',
             nextNodeId: 'look',
           ),
         ],
@@ -26,12 +30,18 @@ Dialogue get introDialogue {
         text: strings.nodeText(id, 'look'),
         speaker: strings.nodeSpeaker(id, 'look'),
         choices: [
-          DialogueChoice(
-            text: strings.choice(id, 'look', 'hint'),
+          spokenChoice(
+            strings,
+            dialogueId: id,
+            nodeId: 'look',
+            choiceId: 'hint',
             nextNodeId: 'hint',
           ),
-          DialogueChoice(
-            text: strings.choice(id, 'look', 'explore'),
+          spokenChoice(
+            strings,
+            dialogueId: id,
+            nodeId: 'look',
+            choiceId: 'explore',
             endsDialogue: true,
           ),
         ],
@@ -41,8 +51,11 @@ Dialogue get introDialogue {
         text: strings.nodeText(id, 'hint'),
         speaker: strings.nodeSpeaker(id, 'hint'),
         choices: [
-          DialogueChoice(
-            text: strings.choice(id, 'hint', 'ok'),
+          spokenChoice(
+            strings,
+            dialogueId: id,
+            nodeId: 'hint',
+            choiceId: 'ok',
             endsDialogue: true,
           ),
         ],

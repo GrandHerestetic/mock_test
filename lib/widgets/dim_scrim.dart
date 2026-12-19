@@ -10,9 +10,7 @@ class DimScrim extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: const SizedBox.expand(
-        child: ColoredBox(color: Color(0x99000000)),
-      ),
+      child: const SizedBox.expand(child: ColoredBox(color: Color(0x99000000))),
     );
   }
 }
